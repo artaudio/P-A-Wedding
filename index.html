@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | บอย & เมย์</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Animate on Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .bg-gold { background-color: #C5A059; }
+        .text-gold { color: #C5A059; }
+        .overlay { background: rgba(0,0,0,0.4); }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+        <!-- Background Image (เปลี่ยน URL รูปได้ที่นี่) -->
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=2069" 
+             class="absolute inset-0 w-full h-full object-cover" alt="Prewedding">
+        <div class="absolute inset-0 overlay"></div>
+
+        <div class="relative z-10 text-center px-4" data-aos="zoom-in" data-aos-duration="2000">
+            <p class="text-xl tracking-[0.4em] mb-4 uppercase">Save the Date</p>
+            <h1 class="font-serif text-6xl md:text-8xl mb-4 italic">Boy & May</h1>
+            <div class="w-24 h-px bg-white mx-auto my-6"></div>
+            <p class="text-2xl font-light">12 ธันวาคม 2024</p>
+        </div>
+    </section>
+
+    <!-- 2. COUNTDOWN -->
+    <section class="py-16 bg-white shadow-sm">
+        <div class="max-w-4xl mx-auto text-center px-4">
+            <h2 class="text-gold font-serif text-3xl mb-8 italic text-2xl">นับถอยหลังสู่วันสำคัญ</h2>
+            <div id="countdown" class="flex justify-center gap-4 md:gap-8 text-center">
+                <div class="bg-stone-100 p-4 rounded-lg min-w-[80px]">
+                    <span id="days" class="text-3xl font-bold block">00</span>
+                    <span class="text-sm text-gray-500">วัน</span>
+                </div>
+                <div class="bg-stone-100 p-4 rounded-lg min-w-[80px]">
+                    <span id="hours" class="text-3xl font-bold block">00</span>
+                    <span class="text-sm text-gray-500">ชม.</span>
+                </div>
+                <div class="bg-stone-100 p-4 rounded-lg min-w-[80px]">
+                    <span id="minutes" class="text-3xl font-bold block">00</span>
+                    <span class="text-sm text-gray-500">นาที</span>
+                </div>
+                <div class="bg-stone-100 p-4 rounded-lg min-w-[80px]">
+                    <span id="seconds" class="text-3xl font-bold block">00</span>
+                    <span class="text-sm text-gray-500">วินาที</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SCHEDULE -->
+    <section class="py-20 px-4 max-w-5xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="font-serif text-4xl mb-2 italic">Schedule</h2>
+            <p class="text-gray-500">กำหนดการวันงาน</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <!-- Morning Ceremony -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-gold" data-aos="fade-right">
+                <h3 class="text-2xl mb-4 font-semibold">พิธีหมั้นและหลั่งน้ำพระพุทธมนต์</h3>
+                <p class="text-gold font-bold mb-4 italic">08:00 - 11:00 น.</p>
+                <p class="text-gray-600 leading-relaxed">
+                    ร่วมเป็นสักขีพยานในพิธีตามประเพณีไทย <br>
+                    ณ ห้องโถงจัดเลี้ยง บ้านนายเลิศ
+                </p>
+            </div>
+
+            <!-- Wedding Party -->
+            <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-gold" data-aos="fade-left">
+                <h3 class="text-2xl mb-4 font-semibold">งานเลี้ยงฉลองมงคลสมรส</h3>
+                <p class="text-gold font-bold mb-4 italic">18:00 เป็นต้นไป</p>
+                <p class="text-gray-600 leading-relaxed">
+                    ร่วมรับประทานอาหารและเฉลิมฉลอง <br>
+                    ณ Grand Ballroom โรงแรมสยาม
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. RSVP FORM -->
+    <section class="py-20 bg-stone-100 px-4">
+        <div class="max-w-2xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-lg">
+            <div class="text-center mb-8">
+                <h2 class="font-serif text-3xl mb-2 italic">Confirm Attendance</h2>
+                <p class="text-gray-500 italic">กรุณาแจ้งยืนยันการมาร่วมงาน</p>
+            </div>
+
+            <form id="rsvpForm" class="space-y-6">
+                <div>
+                    <label class="block mb-2 text-sm">ชื่อ-นามสกุล</label>
+                    <input type="text" required class="w-full border-b border-gray-300 py-2 focus:border-gold outline-none transition">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">จำนวนผู้ติดตาม</label>
+                    <select class="w-full border-b border-gray-300 py-2 focus:border-gold outline-none bg-transparent">
+                        <option>1 ท่าน (เฉพาะตัวท่าน)</option>
+                        <option>2 ท่าน</option>
+                        <option>3 ท่าน+</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm">ข้อความอวยพรบ่าวสาว</label>
+                    <textarea rows="3" class="w-full border-b border-gray-300 py-2 focus:border-gold outline-none transition"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gold text-white py-4 rounded-full hover:bg-opacity-90 transition shadow-md font-semibold">
+                    ส่งข้อมูลยืนยัน
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 text-center text-gray-400">
+        <p class="font-serif italic text-lg mb-2">Thank You</p>
+        <p class="text-sm">#BOYMAYWEDDING2024</p>
+    </footer>
+
+    <!-- JavaScript For Interaction -->
+    <script>
+        // 1. Initialize Animation
+        AOS.init();
+
+        // 2. Countdown Timer Logic
+        const targetDate = new Date("Dec 12, 2024 18:00:00").getTime();
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const gap = targetDate - now;
+
+            const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+
+            document.getElementById("days").innerText = Math.floor(gap / day);
+            document.getElementById("hours").innerText = Math.floor((gap % day) / hour);
+            document.getElementById("minutes").innerText = Math.floor((gap % hour) / minute);
+            document.getElementById("seconds").innerText = Math.floor((gap % minute) / second);
+        };
+        setInterval(updateCountdown, 1000);
+
+        // 3. RSVP Submission (Mockup)
+        document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('ขอบคุณที่ยืนยันการร่วมงาน! เราจะบันทึกข้อมูลของคุณไว้ในระบบครับ');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
